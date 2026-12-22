@@ -2,7 +2,7 @@
 -- 零售顾客消费行为分析 · PostgreSQL 业务查询
 -- 数据来源：customer_behavior.customer（见 sql/00_data_dictionary.md）
 -- 说明：Q1-Q10 对应原项目 10 道业务题；Q5 修正了原 SQL 的排序写法；
---       Q8b 为 DENSE_RANK 并列排名改造版；Q11-Q12 为自编题。
+--       Q8 使用 DENSE_RANK 并列排名改造版；Q11-Q12 为自编题。
 -- ============================================================
 
 -- 0. 先验：确认行数与总收入口径
@@ -82,14 +82,14 @@ WITH item_counts AS (
            DENSE_RANK() OVER (
                PARTITION BY category
                ORDER BY COUNT(customer_id) DESC
-           ) AS item_rank
+           ) AS dense_rank
     FROM customer
     GROUP BY category, item_purchased
 )
-SELECT item_rank, category, item_purchased, total_orders
+SELECT dense_rank, category, item_purchased, total_orders
 FROM item_counts
-WHERE item_rank <= 3
-ORDER BY category, item_rank;
+WHERE dense_rank <= 3
+ORDER BY category, dense_rank;
 
 -- Q9. 历史复购者（previous_purchases > 5）是否更倾向订阅？
 SELECT subscription_status,

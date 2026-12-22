@@ -2,15 +2,13 @@
 -- 零售顾客消费行为分析 · PostgreSQL 业务查询
 -- 数据来源：customer_behavior.customer（见 sql/00_data_dictionary.md）
 -- 说明：Q1-Q10 对应原项目 10 道业务题；Q5 修正了原 SQL 的排序写法；
---       Q8 采用 DENSE_RANK() 并列排名改造版（保留并列名次）；Q11-Q12 为自编题。
--- 注意：pandas 写入的 purchase_amount / review_rating 为 double precision，
---       PostgreSQL 只支持 ROUND(numeric, 整数)，因此 ROUND 前需加 ::numeric 转换。
+--       Q8b 为 DENSE_RANK 并列排名改造版；Q11-Q12 为自编题。
 -- ============================================================
 
 -- 0. 先验：确认行数与总收入口径
 SELECT COUNT(*) AS row_count,
-       ROUND(SUM(purchase_amount)::numeric, 2) AS total_revenue,
-       ROUND(AVG(purchase_amount)::numeric, 2) AS avg_purchase
+       ROUND(SUM(purchase_amount), 2) AS total_revenue,
+       ROUND(AVG(purchase_amount), 2) AS avg_purchase
 FROM customer;
 
 -- Q1. 男性与女性顾客分别贡献了多少收入？
@@ -36,7 +34,7 @@ LIMIT 5;
 
 -- Q4. Standard 与 Express 配送的平均消费金额对比
 SELECT shipping_type,
-       ROUND(AVG(purchase_amount)::numeric, 2) AS avg_purchase
+       ROUND(AVG(purchase_amount), 2) AS avg_purchase
 FROM customer
 WHERE shipping_type IN ('Standard', 'Express')
 GROUP BY shipping_type;
@@ -46,15 +44,15 @@ GROUP BY shipping_type;
 --         这里改为两者均降序，更符合"谁花得更多"的问题。
 SELECT subscription_status,
        COUNT(customer_id) AS total_customers,
-       ROUND(AVG(purchase_amount)::numeric, 2) AS avg_spend,
-       ROUND(SUM(purchase_amount)::numeric, 2) AS total_revenue
+       ROUND(AVG(purchase_amount), 2) AS avg_spend,
+       ROUND(SUM(purchase_amount), 2) AS total_revenue
 FROM customer
 GROUP BY subscription_status
 ORDER BY total_revenue DESC, avg_spend DESC;
 
 -- Q6. 折扣使用占比最高的 5 个商品
 SELECT item_purchased,
-       ROUND((100.0 * SUM(CASE WHEN discount_applied = 'Yes' THEN 1 ELSE 0 END) / COUNT(*))::numeric, 2) AS discount_rate
+       ROUND(100.0 * SUM(CASE WHEN discount_applied = 'Yes' THEN 1 ELSE 0 END) / COUNT(*), 2) AS discount_rate
 FROM customer
 GROUP BY item_purchased
 ORDER BY discount_rate DESC
@@ -77,8 +75,6 @@ FROM customer_type
 GROUP BY customer_segment;
 
 -- Q8. 每个品类中购买量 Top 3 的商品（窗口函数：分组排名）
--- 改造点：原项目用 ROW_NUMBER()，遇到并列销量会硬截断为每类 3 行；
---         这里改用 DENSE_RANK()，并列名次一并保留（面试可讲清两者差异）。
 WITH item_counts AS (
     SELECT category,
            item_purchased,
@@ -124,8 +120,8 @@ GROUP BY discount_applied;
 -- Q12. 忠诚客户（previous_purchases > 10）中订阅者的收入贡献
 SELECT subscription_status,
        COUNT(*) AS customers,
-       ROUND(SUM(purchase_amount)::numeric, 2) AS revenue,
-       ROUND(AVG(purchase_amount)::numeric, 2) AS avg_spend
+       ROUND(SUM(purchase_amount), 2) AS revenue,
+       ROUND(AVG(purchase_amount), 2) AS avg_spend
 FROM customer
 WHERE previous_purchases > 10
 GROUP BY subscription_status;

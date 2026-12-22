@@ -1,0 +1,35 @@
+-- ============================================================
+-- 零售顾客消费行为分析 · Power BI DAX 度量值（可直接复制粘贴）
+-- 表名：customer（导入 data/customer_cleaned.csv 或 PostgreSQL customer_behavior.customer）
+-- 在 Power BI Desktop「数据」窗格右键 customer 表 →「新建度量值」，逐条粘贴
+-- 其中前 6 条为看板核心度量值，第 7 条为 Top 10 商品柱图所需的辅助度量值
+-- ============================================================
+
+-- 1. 总营收（格式：$#,0 → 233,081）
+Total Revenue = SUM(customer[purchase_amount])
+
+-- 2. 平均客单价（格式：$#,0.00 → 59.76）
+Avg Purchase = AVERAGE(customer[purchase_amount])
+
+-- 3. 顾客数（格式：#,0 → 3,900；用 DISTINCTCOUNT 而非 COUNTROWS 避免重复 ID 风险）
+Customer Count = DISTINCTCOUNT(customer[customer_id])
+
+-- 4. 平均评分（格式：0.00 → 3.75）
+Avg Review Rating = AVERAGE(customer[review_rating])
+
+-- 5. 折扣使用占比（格式：0.0% → 43.0%）
+Discount Rate =
+DIVIDE(
+    CALCULATE(COUNTROWS(customer), customer[discount_applied] = "Yes"),
+    COUNTROWS(customer)
+)
+
+-- 6. 忠诚客户占比：历史购买次数 > 10（格式：0.0% → 79.9%）
+Loyal Customer % =
+DIVIDE(
+    CALCULATE(COUNTROWS(customer), customer[previous_purchases] > 10),
+    COUNTROWS(customer)
+)
+
+-- 7. 订单记录数（辅助：用于「商品订单量 Top 10」柱形图，格式：#,0）
+Order Count = COUNTROWS(customer)

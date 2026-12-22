@@ -27,11 +27,13 @@
                 }
               },
               "queryRef": "customer.category",
-              "displayName": "category"
+              "displayName": "category",
+              "active": true,
+              "nativeQueryRef": "category"
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -45,7 +47,9 @@
                 }
               },
               "queryRef": "customer.Total Revenue",
-              "displayName": "Total Revenue"
+              "displayName": "Total Revenue",
+              "active": true,
+              "nativeQueryRef": "Total Revenue"
             }
           ]
         }

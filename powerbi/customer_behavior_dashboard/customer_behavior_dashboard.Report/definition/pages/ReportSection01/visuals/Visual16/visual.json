@@ -27,7 +27,9 @@
                 }
               },
               "queryRef": "customer.category",
-              "displayName": "category"
+              "displayName": "category",
+              "active": true,
+              "nativeQueryRef": "category"
             }
           ]
         },
@@ -45,7 +47,9 @@
                 }
               },
               "queryRef": "customer.discount_applied",
-              "displayName": "discount_applied"
+              "displayName": "discount_applied",
+              "active": true,
+              "nativeQueryRef": "discount_applied"
             }
           ]
         },
@@ -63,7 +67,9 @@
                 }
               },
               "queryRef": "customer.Order Count",
-              "displayName": "Order Count"
+              "displayName": "Order Count",
+              "active": true,
+              "nativeQueryRef": "Order Count"
             }
           ]
         }

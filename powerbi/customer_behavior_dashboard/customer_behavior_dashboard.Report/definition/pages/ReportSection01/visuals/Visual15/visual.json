@@ -27,11 +27,13 @@
                 }
               },
               "queryRef": "customer.discount_applied",
-              "displayName": "discount_applied"
+              "displayName": "discount_applied",
+              "active": true,
+              "nativeQueryRef": "discount_applied"
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -45,7 +47,9 @@
                 }
               },
               "queryRef": "customer.Avg Review Rating",
-              "displayName": "Avg Review Rating"
+              "displayName": "Avg Review Rating",
+              "active": true,
+              "nativeQueryRef": "Avg Review Rating"
             }
           ]
         }

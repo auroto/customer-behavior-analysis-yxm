@@ -27,7 +27,9 @@
                 }
               },
               "queryRef": "customer.Discount Rate",
-              "displayName": "Discount Rate"
+              "displayName": "Discount Rate",
+              "active": true,
+              "nativeQueryRef": "Discount Rate"
             }
           ]
         }
@@ -152,6 +154,21 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "calloutValue": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
                 }
               }
             }

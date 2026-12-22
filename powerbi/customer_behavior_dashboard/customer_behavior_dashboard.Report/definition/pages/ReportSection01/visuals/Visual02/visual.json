@@ -27,7 +27,9 @@
                 }
               },
               "queryRef": "customer.Avg Purchase",
-              "displayName": "Avg Purchase"
+              "displayName": "Avg Purchase",
+              "active": true,
+              "nativeQueryRef": "Avg Purchase"
             }
           ]
         }
@@ -152,6 +154,21 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "calloutValue": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
                 }
               }
             }

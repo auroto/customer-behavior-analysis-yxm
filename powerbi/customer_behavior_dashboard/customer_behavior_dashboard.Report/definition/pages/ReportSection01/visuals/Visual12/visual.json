@@ -27,11 +27,13 @@
                 }
               },
               "queryRef": "customer.age_group",
-              "displayName": "age_group"
+              "displayName": "age_group",
+              "active": true,
+              "nativeQueryRef": "age_group"
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -45,7 +47,9 @@
                 }
               },
               "queryRef": "customer.Total Revenue",
-              "displayName": "Total Revenue"
+              "displayName": "Total Revenue",
+              "active": true,
+              "nativeQueryRef": "Total Revenue"
             }
           ]
         }

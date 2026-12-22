@@ -27,11 +27,13 @@
                 }
               },
               "queryRef": "customer.item_purchased",
-              "displayName": "item_purchased"
+              "displayName": "item_purchased",
+              "active": true,
+              "nativeQueryRef": "item_purchased"
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -45,7 +47,9 @@
                 }
               },
               "queryRef": "customer.Order Count",
-              "displayName": "Order Count"
+              "displayName": "Order Count",
+              "active": true,
+              "nativeQueryRef": "Order Count"
             }
           ]
         }

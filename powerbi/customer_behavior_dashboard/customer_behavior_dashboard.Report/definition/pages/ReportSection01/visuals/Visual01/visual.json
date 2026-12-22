@@ -27,7 +27,9 @@
                 }
               },
               "queryRef": "customer.Total Revenue",
-              "displayName": "Total Revenue"
+              "displayName": "Total Revenue",
+              "active": true,
+              "nativeQueryRef": "Total Revenue"
             }
           ]
         }
@@ -152,6 +154,21 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "calloutValue": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
                 }
               }
             }

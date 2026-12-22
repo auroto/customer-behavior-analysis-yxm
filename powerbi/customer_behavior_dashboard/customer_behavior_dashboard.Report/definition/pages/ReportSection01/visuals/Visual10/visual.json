@@ -13,7 +13,7 @@
     "visualType": "slicer",
     "query": {
       "queryState": {
-        "Slicers": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -27,7 +27,9 @@
                 }
               },
               "queryRef": "customer.subscription_status",
-              "displayName": "subscription_status"
+              "displayName": "subscription_status",
+              "active": true,
+              "nativeQueryRef": "subscription_status"
             }
           ]
         }

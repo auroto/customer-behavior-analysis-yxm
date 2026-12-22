@@ -22,7 +22,7 @@ Python (pandas / SQLAlchemy) · PostgreSQL · Power BI Desktop · Git
 │   └── 02_load_to_postgres.ipynb    写入 PostgreSQL 并回读验证
 ├── sql/
 │   ├── 00_data_dictionary.md        数据字典与口径说明
-│   └── 01_business_questions.sql    Q1–Q10 原题 + Q8b 改造 + Q11–Q12 自编题
+│   └── 01_business_questions.sql    Q1–Q10（Q8 用 DENSE_RANK 改造）+ Q11–Q12 自编题
 ├── powerbi/
 │   ├── DAX_measures.md              5 个度量值与一页看板版式
 │   ├── customer_behavior_dashboard.pbix   （本地完成后放入）
@@ -44,7 +44,7 @@ Python (pandas / SQLAlchemy) · PostgreSQL · Power BI Desktop · Git
    pip install -r requirements.txt
    ```
 2. 在 pgAdmin 中新建数据库 `customer_behavior`。
-3. 打开 `notebooks/01_data_cleaning_eda.ipynb`（需从项目根目录启动 Jupyter，输出已保存可对照），生成 `data/customer_cleaned.csv`。
+3. 打开 `notebooks/01_data_cleaning_eda.ipynb`（已内置自动定位项目根目录，输出已保存可对照），生成 `data/customer_cleaned.csv`。
 4. 打开 `notebooks/02_load_to_postgres.ipynb`，输入本地 PostgreSQL 密码，将清洗表写入 `customer` 表。
 5. 在 pgAdmin Query Tool 运行 `sql/01_business_questions.sql`，按 `report/sql_screenshots/README.md` 命名截图。
 6. 按 `powerbi/DAX_measures.md` 建看板（直连 PostgreSQL 或导入 `customer_cleaned.csv`），导出 `dashboard_preview.png`。
@@ -53,4 +53,4 @@ Python (pandas / SQLAlchemy) · PostgreSQL · Power BI Desktop · Git
 > 密码安全：notebook 使用 `getpass` / 环境变量 `PG_PASSWORD`，不要把密码提交到仓库。
 
 ## 来源与诚信说明
-原始业务问题、数据集与 Q1–Q10 来自 Amlan Mohanty 的开源项目（MIT，链接见 `refs/source_project.md`，配 [YouTube 全程视频](https://www.youtube.com/watch?v=5PrZvPeUw60)）。本项目重新组织目录、补充数据字典与口径核对、修正 Q5 排序、新增 Q8b/Q11/Q12 及中文分析报告。使用 AI 辅助调试与文档整理，本人负责需求拆解、结果核对与结论呈现。
+原始业务问题、数据集与 Q1–Q10 来自 Amlan Mohanty 的开源项目（MIT，链接见 `refs/source_project.md`，配 [YouTube 全程视频](https://www.youtube.com/watch?v=5PrZvPeUw60)）。本项目重新组织目录、补充数据字典与口径核对、修正 Q5 排序、将 Q8 改为 DENSE_RANK 并列排名、新增 Q11/Q12 及中文分析报告。使用 AI 辅助调试与文档整理，本人负责需求拆解、结果核对与结论呈现。

@@ -53,6 +53,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "customer"
+                  }
+                },
+                "Property": "Order Count"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "visualContainerObjects": {
@@ -195,7 +213,8 @@
             "Property": "item_purchased"
           }
         },
-        "type": "TopN",
+        "type": "VisualTopN",
+        "howCreated": "Auto",
         "filter": {
           "Version": 2,
           "From": [
@@ -207,34 +226,21 @@
           ],
           "Where": [
             {
+              "Target": [
+                {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Source": "c"
+                      }
+                    },
+                    "Property": "item_purchased"
+                  }
+                }
+              ],
               "Condition": {
                 "VisualTopN": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "c"
-                        }
-                      },
-                      "Property": "item_purchased"
-                    }
-                  },
-                  "Count": {
-                    "Literal": {
-                      "Value": "10L"
-                    }
-                  },
-                  "OrderBy": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "customer"
-                        }
-                      },
-                      "Property": "Order Count"
-                    }
-                  },
-                  "IsAscending": false
+                  "ItemCount": 10
                 }
               }
             }

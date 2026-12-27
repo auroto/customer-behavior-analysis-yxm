@@ -1,0 +1,74 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', justifyContent: 'space-between' }}>
+    <Box style={{ gap: 14 }}>
+        <Text style={{ fontSize: 34, fontWeight: 700, color: '#1A3358' }}>收入由品类与人群规模驱动，而非性别差异</Text>
+        <Box style={{ width: 1160, height: 1, background: '#D3DBE5' }} />
+    </Box>
+
+    <Box style={{ height: 460, justifyContent: 'space-between' }}>
+        <Box style={{ flexDirection: 'row', gap: 24, height: 384 }}>
+            <Box style={{ width: 700, height: 384, gap: 10 }}>
+                <Text style={{ fontSize: 22, fontWeight: 700, color: '#234B80' }}>各品类收入（USD）· Q10</Text>
+                <Chart
+                    style={{ width: 700, height: 250 }}
+                    chartType='barChart'
+                    barDirection='column'
+                    grouping='clustered'
+                    showLegend={false}
+                    showDataLabels={true}
+                    colors={['#234B80']}
+                    background='#FFFFFF'
+                    axisColor='#5B6472'
+                    dataLabelColor='#1A3358'
+                    data={[
+                        ['品类', '收入'],
+                        ['Clothing', 104264],
+                        ['Accessories', 74200],
+                        ['Footwear', 36093],
+                        ['Outerwear', 18524],
+                    ]}
+                />
+                <Box style={{ height: 86, padding: '14px 18px', background: '#EDF2F8', borderRadius: 8, justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 19, color: '#26282E', lineHeight: 1.5 }}>
+                        男性收入 $157,890、女性 $75,191，但客单价仅 $59.54 vs $60.25；差距来自样本量 2,652 vs 1,248。
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box style={{ width: 436, height: 384, gap: 10 }}>
+                <Text style={{ fontSize: 22, fontWeight: 700, color: '#234B80' }}>客户分群人数 · Q7</Text>
+                <Chart
+                    style={{ width: 436, height: 250 }}
+                    chartType='doughnutChart'
+                    showLegend={true}
+                    showDataLabels={false}
+                    colors={['#234B80', '#4A73A8', '#82A1C4']}
+                    background='#FFFFFF'
+                    legendColor='#5B6472'
+                    data={[
+                        ['分群', '人数'],
+                        ['Loyal', 3116],
+                        ['Returning', 701],
+                        ['New', 83],
+                    ]}
+                />
+                <Box style={{ height: 86, padding: '14px 18px', background: '#EDF2F8', borderRadius: 8, justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 19, color: '#26282E', lineHeight: 1.5 }}>
+                        Loyal 客户 3,116 人，占 79.9%，是收入基本盘。
+                    </Text>
+                </Box>
+            </Box>
+        </Box>
+
+        <Box style={{ height: 56, flexDirection: 'row', alignItems: 'center', background: '#EDF2F8', borderRadius: 6 }}>
+            <Box style={{ width: 5, height: 56, background: '#234B80' }} />
+            <Box style={{ padding: '0px 20px' }}>
+                <Text style={{ fontSize: 19, color: '#1A3358' }}>所以呢：维护 Loyal 基本盘，按品类主推 Clothing 与 Accessories 的高评分单品。</Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#5B6472' }}>数据来源：customer_cleaned.csv（3900×19）｜与 SQL 截图同口径</Text>
+        <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#5B6472' }}>03 / 05</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,49 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '0px', background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', flexDirection: 'row' }}>
+    <Box style={{ width: 860, height: 720, padding: '60px', justifyContent: 'space-between' }}>
+        <Box style={{ gap: 20 }}>
+            <Text style={{ fontSize: 16, color: '#4A73A8', letterSpacing: 2 }}>DATA ANALYSIS PORTFOLIO · 2026</Text>
+            <Text style={{ fontSize: 58, fontWeight: 700, color: '#1A3358', lineHeight: 1.2 }}>
+                零售顾客<br />消费行为分析
+            </Text>
+            <Box style={{ width: 520, height: 1, background: '#D3DBE5' }} />
+            <Text style={{ fontSize: 23, color: '#26282E', lineHeight: 1.5 }}>
+                Python → PostgreSQL → Power BI 端到端项目
+            </Text>
+            <Text style={{ fontSize: 19, color: '#5B6472', lineHeight: 1.6 }}>
+                复现开源数据集，完成清洗、业务查询与看板搭建，<br />并对订阅与折扣的效果做了口径核对。
+            </Text>
+        </Box>
+
+        <Box style={{ gap: 10 }}>
+            <Text style={{ fontSize: 20, fontWeight: 700, color: '#234B80' }}>叶笑曼</Text>
+            <Text style={{ fontSize: 16, color: '#5B6472' }}>数据分析 / 数据运营实习作品集 · 2026.12</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ width: 420, height: 720, padding: '48px', background: '#234B80', justifyContent: 'space-between' }}>
+        <Box style={{ gap: 12 }}>
+            <Text style={{ fontSize: 14, color: '#D3DBE5', letterSpacing: 2 }}>PROJECT PIPELINE</Text>
+            <Box style={{ width: 60, height: 2, background: '#82A1C4' }} />
+        </Box>
+        <Box style={{ gap: 24 }}>
+            <Box style={{ gap: 6 }}>
+                <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#D3DBE5' }}>01</Text>
+                <Text style={{ fontSize: 24, fontWeight: 700, color: '#FFFFFF' }}>Python 清洗</Text>
+                <Text style={{ fontSize: 16, color: '#D3DBE5' }}>缺失填充 · 特征工程 · 冗余剔除</Text>
+            </Box>
+            <Box style={{ width: 280, height: 1, background: '#4A73A8' }} />
+            <Box style={{ gap: 6 }}>
+                <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#D3DBE5' }}>02</Text>
+                <Text style={{ fontSize: 24, fontWeight: 700, color: '#FFFFFF' }}>PostgreSQL 查询</Text>
+                <Text style={{ fontSize: 16, color: '#D3DBE5' }}>12 道业务题 · 窗口函数排名</Text>
+            </Box>
+            <Box style={{ width: 280, height: 1, background: '#4A73A8' }} />
+            <Box style={{ gap: 6 }}>
+                <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#D3DBE5' }}>03</Text>
+                <Text style={{ fontSize: 24, fontWeight: 700, color: '#FFFFFF' }}>Power BI 看板</Text>
+                <Text style={{ fontSize: 16, color: '#D3DBE5' }}>7 条度量值 · 16 个交互视觉</Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 280, height: 1, background: '#4A73A8' }} />
+    </Box>
+</Slide>

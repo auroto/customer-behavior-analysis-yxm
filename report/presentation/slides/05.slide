@@ -1,0 +1,72 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', justifyContent: 'space-between' }}>
+    <Box style={{ gap: 14 }}>
+        <Text style={{ fontSize: 34, fontWeight: 700, color: '#1A3358' }}>先验证再投入，优先守住 3,116 名 Loyal 客户</Text>
+        <Box style={{ width: 1160, height: 1, background: '#D3DBE5' }} />
+    </Box>
+
+    <Box style={{ height: 460, justifyContent: 'space-between' }}>
+        <Box style={{ flexDirection: 'row', gap: 24, height: 362 }}>
+            <Box style={{ width: 680, height: 362, gap: 16 }}>
+                <Box style={{ width: 480, height: 110, flexDirection: 'row', borderRadius: 8 }}>
+                    <Box style={{ width: 96, height: 110, background: '#1A3358', justifyContent: 'center', alignItems: 'center', gap: 2 }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 30, fontWeight: 700, color: '#FFFFFF' }}>P0</Text>
+                        <Text style={{ fontSize: 14, color: '#D3DBE5' }}>先验证</Text>
+                    </Box>
+                    <Box style={{ width: 384, height: 110, padding: '14px 16px', background: '#EDF2F8', justifyContent: 'center', gap: 6 }}>
+                        <Text style={{ fontSize: 21, fontWeight: 700, color: '#1A3358' }}>订阅与折扣做 A/B 实验</Text>
+                        <Text style={{ fontSize: 16, color: '#26282E', lineHeight: 1.45 }}>补充毛利、复购与渠道字段，再决定是否加码补贴。</Text>
+                    </Box>
+                </Box>
+
+                <Box style={{ width: 480, height: 110, marginLeft: 90, flexDirection: 'row', borderRadius: 8 }}>
+                    <Box style={{ width: 96, height: 110, background: '#234B80', justifyContent: 'center', alignItems: 'center', gap: 2 }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 30, fontWeight: 700, color: '#FFFFFF' }}>P1</Text>
+                        <Text style={{ fontSize: 14, color: '#D3DBE5' }}>守基本盘</Text>
+                    </Box>
+                    <Box style={{ width: 384, height: 110, padding: '14px 16px', background: '#EDF2F8', justifyContent: 'center', gap: 6 }}>
+                        <Text style={{ fontSize: 21, fontWeight: 700, color: '#1A3358' }}>维护 Loyal 客户留存</Text>
+                        <Text style={{ fontSize: 16, color: '#26282E', lineHeight: 1.45 }}>3,116 人占 79.9%；用高评分 Gloves / Sandals 做交叉推荐。</Text>
+                    </Box>
+                </Box>
+
+                <Box style={{ width: 480, height: 110, marginLeft: 180, flexDirection: 'row', borderRadius: 8 }}>
+                    <Box style={{ width: 96, height: 110, background: '#4A73A8', justifyContent: 'center', alignItems: 'center', gap: 2 }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 30, fontWeight: 700, color: '#FFFFFF' }}>P2</Text>
+                        <Text style={{ fontSize: 14, color: '#FFFFFF' }}>调结构</Text>
+                    </Box>
+                    <Box style={{ width: 384, height: 110, padding: '14px 16px', background: '#EDF2F8', justifyContent: 'center', gap: 6 }}>
+                        <Text style={{ fontSize: 21, fontWeight: 700, color: '#1A3358' }}>品类与配送运营</Text>
+                        <Text style={{ fontSize: 16, color: '#26282E', lineHeight: 1.45 }}>主推 Clothing + Accessories；Hat / Sneakers 控折扣频次；测试满额升级 Express。</Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ width: 456, height: 362, gap: 16 }}>
+                <Box style={{ height: 220, flexDirection: 'row', background: '#EDF2F8', borderRadius: 8 }}>
+                    <Box style={{ width: 5, height: 220, background: '#234B80' }} />
+                    <Box style={{ width: 451, padding: '20px', gap: 12 }}>
+                        <Text style={{ fontSize: 24, fontWeight: 700, color: '#1A3358' }}>全部结论可复现</Text>
+                        <Text style={{ fontSize: 17, color: '#26282E', lineHeight: 1.55 }}>
+                            GitHub 仓库公开完整链路：原始与清洗 CSV、已执行 notebook、12 题 SQL 与 13 张运行截图、Power BI PBIP 项目及看板 PDF。
+                        </Text>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#234B80' }}>github.com/auroto/customer-behavior-analysis-yxm</Text>
+                    </Box>
+                </Box>
+                <Box style={{ height: 126, padding: '16px 18px', background: '#F6F8FB', borderRadius: 8, justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 16, color: '#5B6472', lineHeight: 1.5 }}>
+                        诚信说明：复现自 Amlan Mohanty 的 MIT 开源项目；AI 辅助调试与文档整理，本人负责需求拆解、结果核对与结论呈现。
+                    </Text>
+                </Box>
+            </Box>
+        </Box>
+
+        <Box style={{ height: 56, padding: '0px 24px', background: '#1A3358', borderRadius: 6, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 19, color: '#FFFFFF' }}>所以呢：先验证订阅与折扣的真实增量，再把资源投向 Loyal 留存与高评分品类。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#5B6472' }}>数据来源：customer_cleaned.csv（3900×19）｜与 SQL 截图同口径</Text>
+        <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#5B6472' }}>05 / 05</Text>
+    </Box>
+</Slide>

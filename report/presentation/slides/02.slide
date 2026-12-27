@@ -1,0 +1,74 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', justifyContent: 'space-between' }}>
+    <Box style={{ gap: 14 }}>
+        <Text style={{ fontSize: 34, fontWeight: 700, color: '#1A3358' }}>3,900 笔记录经四步清洗入库，全链路口径一致</Text>
+        <Box style={{ width: 1160, height: 1, background: '#D3DBE5' }} />
+    </Box>
+
+    <Box style={{ height: 440, justifyContent: 'space-between' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 196 }}>
+            <Box style={{ width: 260, height: 196, background: '#EDF2F8', borderRadius: 8 }}>
+                <Box style={{ height: 44, padding: '0px 16px', background: '#234B80', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 19, fontWeight: 700, color: '#FFFFFF' }}>01 原始 CSV</Text>
+                </Box>
+                <Box style={{ padding: '16px', gap: 8 }}>
+                    <Text style={{ fontSize: 20, fontWeight: 700, color: '#1A3358' }}>3,900 × 18</Text>
+                    <Text style={{ fontSize: 16, color: '#5B6472', lineHeight: 1.45 }}>37 个评分缺失；折扣列重复</Text>
+                </Box>
+            </Box>
+            <Text style={{ fontFamily: 'Arial', fontSize: 28, color: '#4A73A8' }}>→</Text>
+            <Box style={{ width: 260, height: 196, background: '#EDF2F8', borderRadius: 8 }}>
+                <Box style={{ height: 44, padding: '0px 16px', background: '#234B80', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 19, fontWeight: 700, color: '#FFFFFF' }}>02 Python 清洗</Text>
+                </Box>
+                <Box style={{ padding: '16px', gap: 8 }}>
+                    <Text style={{ fontSize: 20, fontWeight: 700, color: '#1A3358' }}>3,900 × 19</Text>
+                    <Text style={{ fontSize: 16, color: '#5B6472', lineHeight: 1.45 }}>品类中位数填充；构造年龄组与频率天数</Text>
+                </Box>
+            </Box>
+            <Text style={{ fontFamily: 'Arial', fontSize: 28, color: '#4A73A8' }}>→</Text>
+            <Box style={{ width: 260, height: 196, background: '#EDF2F8', borderRadius: 8 }}>
+                <Box style={{ height: 44, padding: '0px 16px', background: '#234B80', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 19, fontWeight: 700, color: '#FFFFFF' }}>03 PostgreSQL</Text>
+                </Box>
+                <Box style={{ padding: '16px', gap: 8 }}>
+                    <Text style={{ fontSize: 20, fontWeight: 700, color: '#1A3358' }}>12 道业务题</Text>
+                    <Text style={{ fontSize: 16, color: '#5B6472', lineHeight: 1.45 }}>SQLAlchemy 入库；逐题留存 13 张截图</Text>
+                </Box>
+            </Box>
+            <Text style={{ fontFamily: 'Arial', fontSize: 28, color: '#4A73A8' }}>→</Text>
+            <Box style={{ width: 260, height: 196, background: '#EDF2F8', borderRadius: 8 }}>
+                <Box style={{ height: 44, padding: '0px 16px', background: '#234B80', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 19, fontWeight: 700, color: '#FFFFFF' }}>04 Power BI</Text>
+                </Box>
+                <Box style={{ padding: '16px', gap: 8 }}>
+                    <Text style={{ fontSize: 20, fontWeight: 700, color: '#1A3358' }}>16 个视觉对象</Text>
+                    <Text style={{ fontSize: 16, color: '#5B6472', lineHeight: 1.45 }}>7 条度量值；5 切片器 + 10 图表</Text>
+                </Box>
+            </Box>
+        </Box>
+
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', height: 126 }}>
+            <Box style={{ width: 370, height: 126, padding: '18px 20px', background: '#EDF2F8', borderRadius: 8, gap: 6 }}>
+                <Text style={{ fontFamily: 'Arial', fontSize: 44, fontWeight: 700, color: '#1A3358' }}>$233,081</Text>
+                <Text style={{ fontSize: 19, color: '#26282E' }}>总营收 Total Revenue</Text>
+            </Box>
+            <Box style={{ width: 370, height: 126, padding: '18px 20px', background: '#EDF2F8', borderRadius: 8, gap: 6 }}>
+                <Text style={{ fontFamily: 'Arial', fontSize: 44, fontWeight: 700, color: '#1A3358' }}>$59.76</Text>
+                <Text style={{ fontSize: 19, color: '#26282E' }}>平均客单价 Avg Purchase</Text>
+            </Box>
+            <Box style={{ width: 370, height: 126, padding: '18px 20px', background: '#EDF2F8', borderRadius: 8, gap: 6 }}>
+                <Text style={{ fontFamily: 'Arial', fontSize: 44, fontWeight: 700, color: '#1A3358' }}>3.75</Text>
+                <Text style={{ fontSize: 19, color: '#26282E' }}>平均评分 Avg Review Rating</Text>
+            </Box>
+        </Box>
+
+        <Box style={{ height: 56, padding: '0px 24px', background: '#1A3358', borderRadius: 6, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 19, color: '#FFFFFF' }}>看板数字全部回溯至同一份清洗表与 SQL 运行截图，避免了口径不一致。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#5B6472' }}>数据来源：customer_cleaned.csv（3900×19）｜与 SQL 截图同口径</Text>
+        <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#5B6472' }}>02 / 05</Text>
+    </Box>
+</Slide>

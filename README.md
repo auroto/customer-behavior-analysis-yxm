@@ -3,6 +3,10 @@
 > 复现并二次改造自 [amlanmohanty1/customer-trends-data-analysis-SQL-Python-PowerBI](https://github.com/amlanmohanty1/customer-trends-data-analysis-SQL-Python-PowerBI)（MIT）。
 > 用同一个项目串起数据清洗、SQL 业务分析与 BI 看板，适合作为数据分析/数据运营实习作品集。
 
+![Power BI 一页看板预览](powerbi/dashboard_preview.png)
+
+> 上图为 Power BI Desktop 导出 PDF（`powerbi/customer_behavior_dashboard.pdf`）的渲染版；5 页作品集展示稿见 [`report/presentation.pdf`](report/presentation.pdf)。
+
 ## 业务问题
 公司希望利用消费者购物数据识别趋势、提升客户参与度、优化营销与产品策略：哪些因素（折扣、评分、季节、配送、订阅）与消费金额和客户分群相关？
 
@@ -16,6 +20,7 @@ Python (pandas / SQLAlchemy) · PostgreSQL · Power BI Desktop · Git
 
 ## 项目结构
 ```
+├── LICENSE                           MIT（保留原作者版权声明）
 ├── data/                 原始与清洗后 CSV
 ├── notebooks/
 │   ├── 01_data_cleaning_eda.ipynb   缺失值填充、列名规范、特征工程（已执行，含输出）
@@ -29,7 +34,7 @@ Python (pandas / SQLAlchemy) · PostgreSQL · Power BI Desktop · Git
 │   ├── customer_behavior_dashboard/  当前主版本 PBIP（Power BI Desktop 保存版，含 .platform）
 │   ├── customer_behavior_dashboard_v1/  初版 PBIP 归档（版本对照）
 │   ├── customer_behavior_dashboard.pdf  Desktop 导出的一页看板 PDF
-│   ├── dashboard_preview.png         按真实数据渲染的一页看板预览图
+│   ├── dashboard_preview.png         看板预览图（由上面的 PDF 渲染，README 首屏使用）
 │   └── 看板搭建操作步骤.md              手动搭建兜底步骤
 ├── report/
 │   ├── project_report.md            1 页中文分析报告

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "Visual10",
   "position": {
     "x": 16,
@@ -27,15 +27,14 @@
                 }
               },
               "queryRef": "customer.subscription_status",
-              "displayName": "subscription_status",
+              "nativeQueryRef": "subscription_status",
               "active": true,
-              "nativeQueryRef": "subscription_status"
+              "displayName": "subscription_status"
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -65,13 +64,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "'#1D2939'"
                 }
               }
             },
@@ -160,7 +152,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "annotations": [
     {

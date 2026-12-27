@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "Visual12",
   "position": {
     "x": 552,
@@ -27,9 +27,9 @@
                 }
               },
               "queryRef": "customer.age_group",
-              "displayName": "age_group",
+              "nativeQueryRef": "age_group",
               "active": true,
-              "nativeQueryRef": "age_group"
+              "displayName": "age_group"
             }
           ]
         },
@@ -47,15 +47,14 @@
                 }
               },
               "queryRef": "customer.Total Revenue",
-              "displayName": "Total Revenue",
+              "nativeQueryRef": "Total Revenue",
               "active": true,
-              "nativeQueryRef": "Total Revenue"
+              "displayName": "Total Revenue"
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -85,13 +84,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "'#1D2939'"
                 }
               }
             },
@@ -180,7 +172,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "annotations": [
     {

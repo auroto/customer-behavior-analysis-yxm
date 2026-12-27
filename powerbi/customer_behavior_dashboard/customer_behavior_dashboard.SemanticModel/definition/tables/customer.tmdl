@@ -1,6 +1,34 @@
 table customer
 	lineageTag: d5bc56aa-5f81-5ead-8433-317fa41c1248
 
+	measure 'Total Revenue' = SUM(customer[purchase_amount])
+		formatString: $#,0
+		lineageTag: 21658489-cb31-556a-9117-d1591df94151
+
+	measure 'Avg Purchase' = AVERAGE(customer[purchase_amount])
+		formatString: $#,0.00
+		lineageTag: 5438e75b-6aa9-5212-a1e3-6044ed55d7d9
+
+	measure 'Customer Count' = DISTINCTCOUNT(customer[customer_id])
+		formatString: #,0
+		lineageTag: 2adc1e55-8dcb-53de-9103-1545b1061aa1
+
+	measure 'Avg Review Rating' = AVERAGE(customer[review_rating])
+		formatString: 0.00
+		lineageTag: e443af73-85db-53dc-9234-e23b91de1a57
+
+	measure 'Discount Rate' = DIVIDE(CALCULATE(COUNTROWS(customer), customer[discount_applied] = "Yes"), COUNTROWS(customer))
+		formatString: 0.0%
+		lineageTag: 39bc7742-4302-59cb-af45-87b1e8be8a20
+
+	measure 'Loyal Customer %' = DIVIDE(CALCULATE(COUNTROWS(customer), customer[previous_purchases] > 10), COUNTROWS(customer))
+		formatString: 0.0%
+		lineageTag: c2fb047d-1ccd-5dbc-ae4e-d73d051ac628
+
+	measure 'Order Count' = COUNTROWS(customer)
+		formatString: #,0
+		lineageTag: 7d59639c-4689-553a-9fae-a3aaa1d05fdd
+
 	column customer_id
 		dataType: int64
 		lineageTag: 3ba8b15e-420d-5c6e-8dcc-733576a37361
@@ -118,44 +146,10 @@ table customer
 	partition customer = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents("C:/Users/22369/WorkBuddy/spaces/2026_12_16_15-08-43/customer-behavior-analysis-yxm/data/customer_cleaned.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"customer_id", Int64.Type}, {"age", Int64.Type}, {"gender", type text}, {"item_purchased", type text}, {"category", type text}, {"purchase_amount", Int64.Type}, {"location", type text}, {"size", type text}, {"color", type text}, {"season", type text}, {"review_rating", type number}, {"subscription_status", type text}, {"shipping_type", type text}, {"discount_applied", type text}, {"previous_purchases", Int64.Type}, {"payment_method", type text}, {"frequency_of_purchases", type text}, {"age_group", type text}, {"purchase_frequency_days", Int64.Type}}, "en-US")
-			in
-			    ChangedType
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/22369/WorkBuddy/spaces/2026_12_16_15-08-43/customer-behavior-analysis-yxm/data/customer_cleaned.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"customer_id", Int64.Type}, {"age", Int64.Type}, {"gender", type text}, {"item_purchased", type text}, {"category", type text}, {"purchase_amount", Int64.Type}, {"location", type text}, {"size", type text}, {"color", type text}, {"season", type text}, {"review_rating", type number}, {"subscription_status", type text}, {"shipping_type", type text}, {"discount_applied", type text}, {"previous_purchases", Int64.Type}, {"payment_method", type text}, {"frequency_of_purchases", type text}, {"age_group", type text}, {"purchase_frequency_days", Int64.Type}}, "en-US")
+				in
+				    ChangedType
 
-	measure 'Total Revenue' =
-			SUM(customer[purchase_amount])
-		formatString: $#,0
-		lineageTag: 21658489-cb31-556a-9117-d1591df94151
-
-	measure 'Avg Purchase' =
-			AVERAGE(customer[purchase_amount])
-		formatString: $#,0.00
-		lineageTag: 5438e75b-6aa9-5212-a1e3-6044ed55d7d9
-
-	measure 'Customer Count' =
-			DISTINCTCOUNT(customer[customer_id])
-		formatString: #,0
-		lineageTag: 2adc1e55-8dcb-53de-9103-1545b1061aa1
-
-	measure 'Avg Review Rating' =
-			AVERAGE(customer[review_rating])
-		formatString: 0.00
-		lineageTag: e443af73-85db-53dc-9234-e23b91de1a57
-
-	measure 'Discount Rate' =
-			DIVIDE(CALCULATE(COUNTROWS(customer), customer[discount_applied] = "Yes"), COUNTROWS(customer))
-		formatString: 0.0%
-		lineageTag: 39bc7742-4302-59cb-af45-87b1e8be8a20
-
-	measure 'Loyal Customer %' =
-			DIVIDE(CALCULATE(COUNTROWS(customer), customer[previous_purchases] > 10), COUNTROWS(customer))
-		formatString: 0.0%
-		lineageTag: c2fb047d-1ccd-5dbc-ae4e-d73d051ac628
-
-	measure 'Order Count' =
-			COUNTROWS(customer)
-		formatString: #,0
-		lineageTag: 7d59639c-4689-553a-9fae-a3aaa1d05fdd

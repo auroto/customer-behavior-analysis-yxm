@@ -24,13 +24,17 @@ Python (pandas / SQLAlchemy) · PostgreSQL · Power BI Desktop · Git
 │   ├── 00_data_dictionary.md        数据字典与口径说明
 │   └── 01_business_questions.sql    Q1–Q10（Q8 用 DENSE_RANK 改造）+ Q11–Q12 自编题
 ├── powerbi/
-│   ├── DAX_measures.md              5 个度量值与一页看板版式
-│   ├── customer_behavior_dashboard.pbix   （本地完成后放入）
-│   └── dashboard_preview.png             （本地完成后放入）
+│   ├── measures.dax                  7 条 DAX 度量值（可直接复制粘贴）
+│   ├── DAX_measures.md               度量值口径与一页看板版式
+│   ├── customer_behavior_dashboard/  当前主版本 PBIP（Power BI Desktop 保存版，含 .platform）
+│   ├── customer_behavior_dashboard_v1/  初版 PBIP 归档（版本对照）
+│   ├── customer_behavior_dashboard.pdf  Desktop 导出的一页看板 PDF
+│   ├── dashboard_preview.png         按真实数据渲染的一页看板预览图
+│   └── 看板搭建操作步骤.md              手动搭建兜底步骤
 ├── report/
 │   ├── project_report.md            1 页中文分析报告
-│   ├── presentation.pdf             5 页展示 PPT（本地完成后放入）
-│   └── sql_screenshots/              SQL 逐题截图（本地完成后放入）
+│   ├── sql_screenshots/              SQL 逐题截图（00_overview ~ Q12，13 张 + 命名说明）
+│   └── presentation.pdf             5 页展示 PPT（待补）
 └── refs/source_project.md           来源与致谢
 ```
 
@@ -46,9 +50,9 @@ Python (pandas / SQLAlchemy) · PostgreSQL · Power BI Desktop · Git
 2. 在 pgAdmin 中新建数据库 `customer_behavior`。
 3. 打开 `notebooks/01_data_cleaning_eda.ipynb`（已内置自动定位项目根目录，输出已保存可对照），生成 `data/customer_cleaned.csv`。
 4. 打开 `notebooks/02_load_to_postgres.ipynb`，输入本地 PostgreSQL 密码，将清洗表写入 `customer` 表。
-5. 在 pgAdmin Query Tool 运行 `sql/01_business_questions.sql`，按 `report/sql_screenshots/README.md` 命名截图。
-6. 按 `powerbi/DAX_measures.md` 建看板（直连 PostgreSQL 或导入 `customer_cleaned.csv`），导出 `dashboard_preview.png`。
-7. 补完 `presentation.pdf` 与截图后 `git add . && git commit -m "feat: complete dashboard and screenshots" && git push`。
+5. 在 pgAdmin Query Tool 运行 `sql/01_business_questions.sql`，按 `report/sql_screenshots/README.md` 命名截图（仓库内已附 13 张已核对截图）。
+6. 用 Power BI Desktop 打开 `powerbi/customer_behavior_dashboard/customer_behavior_dashboard.pbip` 并刷新；数据源指向本仓库 `data/customer_cleaned.csv`，换电脑时需改 `customer.tmdl` 中 M 表达式的 CSV 绝对路径。另存为 `.pbix` 并导出 PDF / PNG（仓库内已附 Desktop 导出的 `customer_behavior_dashboard.pdf`）。
+7. 补完 `report/presentation.pdf` 后 `git add . && git commit -m "feat: add presentation deck" && git push`。
 
 > 密码安全：notebook 使用 `getpass` / 环境变量 `PG_PASSWORD`，不要把密码提交到仓库。
 

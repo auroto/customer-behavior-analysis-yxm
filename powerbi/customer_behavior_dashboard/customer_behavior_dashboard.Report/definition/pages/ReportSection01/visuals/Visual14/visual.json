@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "Visual14",
   "position": {
     "x": 200,
@@ -27,9 +27,9 @@
                 }
               },
               "queryRef": "customer.item_purchased",
-              "displayName": "item_purchased",
+              "nativeQueryRef": "item_purchased",
               "active": true,
-              "nativeQueryRef": "item_purchased"
+              "displayName": "item_purchased"
             }
           ]
         },
@@ -47,15 +47,14 @@
                 }
               },
               "queryRef": "customer.Order Count",
-              "displayName": "Order Count",
+              "nativeQueryRef": "Order Count",
               "active": true,
-              "nativeQueryRef": "Order Count"
+              "displayName": "Order Count"
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -85,13 +84,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "'#1D2939'"
                 }
               }
             },
@@ -180,7 +172,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "annotations": [
     {

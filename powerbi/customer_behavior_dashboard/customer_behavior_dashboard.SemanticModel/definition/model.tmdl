@@ -6,6 +6,11 @@ model CustomerBehavior
 		legacyRedirects
 		returnErrorValuesAsNull
 
+annotation PBI_QueryOrder = ["customer"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table customer
 
 ref cultureInfo en-US
+

@@ -1,4 +1,3 @@
-database a52f2bdb-3545-5397-9fbf-a471bb14f6a1
-	compatibilityLevel: 1600
-	compatibilityMode: powerBI
-	language: 1033
+database
+	compatibilityLevel: 1606
+

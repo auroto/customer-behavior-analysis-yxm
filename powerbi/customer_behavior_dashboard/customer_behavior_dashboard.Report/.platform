@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "customer_behavior_dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7fc1749f-4185-4e06-986b-b8907a154b60"
+  }
+}

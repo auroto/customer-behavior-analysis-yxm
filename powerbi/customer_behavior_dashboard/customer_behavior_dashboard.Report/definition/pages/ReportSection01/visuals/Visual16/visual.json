@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "Visual16",
   "position": {
     "x": 904,
@@ -13,26 +13,6 @@
     "visualType": "matrix",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "customer"
-                    }
-                  },
-                  "Property": "category"
-                }
-              },
-              "queryRef": "customer.category",
-              "displayName": "category",
-              "active": true,
-              "nativeQueryRef": "category"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,9 +27,29 @@
                 }
               },
               "queryRef": "customer.discount_applied",
-              "displayName": "discount_applied",
+              "nativeQueryRef": "discount_applied",
               "active": true,
-              "nativeQueryRef": "discount_applied"
+              "displayName": "discount_applied"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "customer"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "customer.category",
+              "nativeQueryRef": "category",
+              "active": true,
+              "displayName": "category"
             }
           ]
         },
@@ -67,15 +67,14 @@
                 }
               },
               "queryRef": "customer.Order Count",
-              "displayName": "Order Count",
+              "nativeQueryRef": "Order Count",
               "active": true,
-              "nativeQueryRef": "Order Count"
+              "displayName": "Order Count"
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -105,13 +104,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "'#1D2939'"
                 }
               }
             },
@@ -200,7 +192,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "annotations": [
     {

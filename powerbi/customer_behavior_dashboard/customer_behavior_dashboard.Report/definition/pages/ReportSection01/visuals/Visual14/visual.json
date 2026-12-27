@@ -69,7 +69,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'商品订单量 Top 10 · Q8'"
+                  "Value": "'商品订单量 Top 10（补充分析）'"
                 }
               }
             },
@@ -180,5 +180,67 @@
       "name": "generatedBy",
       "value": "customer-behavior-analysis-yxm"
     }
-  ]
+  ],
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a1b2c3d4e5f6a7b8c9d0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "customer"
+              }
+            },
+            "Property": "item_purchased"
+          }
+        },
+        "type": "TopN",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "customer",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "VisualTopN": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "c"
+                        }
+                      },
+                      "Property": "item_purchased"
+                    }
+                  },
+                  "Count": {
+                    "Literal": {
+                      "Value": "10L"
+                    }
+                  },
+                  "OrderBy": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "customer"
+                        }
+                      },
+                      "Property": "Order Count"
+                    }
+                  },
+                  "IsAscending": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
 }

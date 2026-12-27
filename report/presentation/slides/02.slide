@@ -42,7 +42,7 @@
                 </Box>
                 <Box style={{ padding: '16px', gap: 8 }}>
                     <Text style={{ fontSize: 20, fontWeight: 700, color: '#1A3358' }}>16 个视觉对象</Text>
-                    <Text style={{ fontSize: 16, color: '#5B6472', lineHeight: 1.45 }}>7 条度量值；5 切片器 + 10 图表</Text>
+                    <Text style={{ fontSize: 16, color: '#5B6472', lineHeight: 1.45 }}>7 条度量值；5 卡片 + 5 切片器 + 6 图表</Text>
                 </Box>
             </Box>
         </Box>

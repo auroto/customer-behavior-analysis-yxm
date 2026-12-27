@@ -7,7 +7,7 @@
     <Box style={{ height: 460, justifyContent: 'space-between' }}>
         <Box style={{ flexDirection: 'row', gap: 24, height: 384 }}>
             <Box style={{ width: 700, height: 384, gap: 10 }}>
-                <Text style={{ fontSize: 22, fontWeight: 700, color: '#234B80' }}>各品类收入（USD）· Q10</Text>
+                <Text style={{ fontSize: 22, fontWeight: 700, color: '#234B80' }}>各品类收入（USD）· 补充分析</Text>
                 <Chart
                     style={{ width: 700, height: 250 }}
                     chartType='barChart'

@@ -40,10 +40,10 @@ DIVIDE(
 | 区域 | 视觉对象 | 对应分析 |
 |---|---|---|
 | 顶部 KPI 行 | 5 张卡片：总收入、平均客单价、顾客数、平均评分、折扣率 | 全局概览 |
-| 中部左 | 按 `category` 的收入柱状图；按 `age_group` 的收入柱状图 | Q10、品类结构 |
-| 中部中 | `item_purchased` 的商品 Top 10（按记录数或收入） | Q8 |
+| 中部左 | 按 `category` 的收入柱状图（补充分析）；按 `age_group` 的收入柱状图 | 补充分析、Q10 |
+| 中部中 | `item_purchased` 的商品 Top 10（按 `Order Count` 前 10 筛选） | 补充分析 |
 | 中部右 | `subscription_status` 平均消费对比；`discount_applied` 平均评分对比 | Q5、Q11 |
-| 右下 | `category` × `discount_applied` 订单量矩阵（自定义改造） | Q6 |
+| 右下 | `category` × `discount_applied` 订单量矩阵（自定义改造） | 补充分析 |
 | 侧边切片器 | `season`、`category`、`gender`、`discount_applied`、`subscription_status` | 筛选联动 |
 | 可选 | `location` 填充地图 | 地域分布 |
 

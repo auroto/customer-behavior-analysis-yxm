@@ -58,7 +58,7 @@ Python (pandas / SQLAlchemy) · PostgreSQL · Power BI Desktop · Git
 3. 打开 `notebooks/01_data_cleaning_eda.ipynb`（已内置自动定位项目根目录，输出已保存可对照），生成 `data/customer_cleaned.csv`。
 4. 打开 `notebooks/02_load_to_postgres.ipynb`，输入本地 PostgreSQL 密码，将清洗表写入 `customer` 表。
 5. 在 pgAdmin Query Tool 运行 `sql/01_business_questions.sql`，按 `report/sql_screenshots/README.md` 命名截图（仓库内已附 13 张已核对截图）。
-6. 用 Power BI Desktop 打开 `powerbi/customer_behavior_dashboard/customer_behavior_dashboard.pbip` 并刷新；数据源指向本仓库 `data/customer_cleaned.csv`，换电脑时需改 `customer.tmdl` 中 M 表达式的 CSV 绝对路径。另存为 `.pbix` 并导出 PDF / PNG（仓库内已附 Desktop 导出的 `customer_behavior_dashboard.pdf`）。
+6. 用 Power BI Desktop 打开 `powerbi/customer_behavior_dashboard/customer_behavior_dashboard.pbip` 并刷新；数据源指向本仓库 `data/customer_cleaned.csv`，换电脑时需改 `customer.tmdl` 中 M 表达式的 CSV 绝对路径。卡片已设为完整金额与 `$` 单位、切片器加高、商品柱图加 Top 10 筛选；确认渲染正常后另存为 `.pbix` 并导出 PDF / PNG（仓库内已附 Desktop 导出的 `customer_behavior_dashboard.pdf`）。
 7. 展示稿见 `report/presentation.pdf` 与 `report/presentation/presentation.pptx`（封面 → 数据链路与口径 → 收入结构与客群 → 订阅/折扣反直觉结论 → 行动建议）。
 
 > 密码安全：notebook 使用 `getpass` / 环境变量 `PG_PASSWORD`，不要把密码提交到仓库。

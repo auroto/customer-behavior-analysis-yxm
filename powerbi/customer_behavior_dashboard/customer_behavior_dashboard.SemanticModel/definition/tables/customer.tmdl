@@ -2,11 +2,11 @@ table customer
 	lineageTag: d5bc56aa-5f81-5ead-8433-317fa41c1248
 
 	measure 'Total Revenue' = SUM(customer[purchase_amount])
-		formatString: $#,0
+		formatString: """$""#,0"
 		lineageTag: 21658489-cb31-556a-9117-d1591df94151
 
 	measure 'Avg Purchase' = AVERAGE(customer[purchase_amount])
-		formatString: $#,0.00
+		formatString: """$""#,0.00"
 		lineageTag: 5438e75b-6aa9-5212-a1e3-6044ed55d7d9
 
 	measure 'Customer Count' = DISTINCTCOUNT(customer[customer_id])

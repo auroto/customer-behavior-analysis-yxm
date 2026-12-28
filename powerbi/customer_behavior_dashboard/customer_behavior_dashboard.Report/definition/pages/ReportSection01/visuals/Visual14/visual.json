@@ -193,12 +193,6 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "annotations": [
-    {
-      "name": "generatedBy",
-      "value": "customer-behavior-analysis-yxm"
-    }
-  ],
   "filterConfig": {
     "filters": [
       {
@@ -214,7 +208,6 @@
           }
         },
         "type": "VisualTopN",
-        "howCreated": "Auto",
         "filter": {
           "Version": 2,
           "From": [
@@ -226,6 +219,11 @@
           ],
           "Where": [
             {
+              "Condition": {
+                "VisualTopN": {
+                  "ItemCount": 10
+                }
+              },
               "Target": [
                 {
                   "Column": {
@@ -237,16 +235,17 @@
                     "Property": "item_purchased"
                   }
                 }
-              ],
-              "Condition": {
-                "VisualTopN": {
-                  "ItemCount": 10
-                }
-              }
+              ]
             }
           ]
         }
       }
     ]
-  }
+  },
+  "annotations": [
+    {
+      "name": "generatedBy",
+      "value": "customer-behavior-analysis-yxm"
+    }
+  ]
 }

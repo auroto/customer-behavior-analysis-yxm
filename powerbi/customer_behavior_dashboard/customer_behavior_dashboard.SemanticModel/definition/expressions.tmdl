@@ -1,0 +1,4 @@
+expression DataFolder = "C:/Users/22369/WorkBuddy/spaces/2026_12_16_15-08-43/customer-behavior-analysis-yxm/data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 09e88a81-91f6-4c0d-9fa3-b4d8570161d3
+
+	annotation PBI_ResultType = Text

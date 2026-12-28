@@ -3,31 +3,53 @@ table customer
 
 	measure 'Total Revenue' = SUM(customer[purchase_amount])
 		formatString: "$"#,0
+		displayFolder: 01 基础度量
 		lineageTag: 21658489-cb31-556a-9117-d1591df94151
 
 	measure 'Avg Purchase' = AVERAGE(customer[purchase_amount])
 		formatString: "$"#,0.00
+		displayFolder: 01 基础度量
 		lineageTag: 5438e75b-6aa9-5212-a1e3-6044ed55d7d9
 
 	measure 'Customer Count' = DISTINCTCOUNT(customer[customer_id])
 		formatString: #,0
+		displayFolder: 01 基础度量
 		lineageTag: 2adc1e55-8dcb-53de-9103-1545b1061aa1
 
 	measure 'Avg Review Rating' = AVERAGE(customer[review_rating])
 		formatString: 0.00
+		displayFolder: 01 基础度量
 		lineageTag: e443af73-85db-53dc-9234-e23b91de1a57
 
 	measure 'Discount Rate' = DIVIDE(CALCULATE(COUNTROWS(customer), customer[discount_applied] = "Yes"), COUNTROWS(customer))
 		formatString: 0.0%
+		displayFolder: 02 比率度量
 		lineageTag: 39bc7742-4302-59cb-af45-87b1e8be8a20
 
 	measure 'Loyal Customer %' = DIVIDE(CALCULATE(COUNTROWS(customer), customer[previous_purchases] > 10), COUNTROWS(customer))
 		formatString: 0.0%
+		displayFolder: 02 比率度量
 		lineageTag: c2fb047d-1ccd-5dbc-ae4e-d73d051ac628
 
 	measure 'Order Count' = COUNTROWS(customer)
 		formatString: #,0
+		displayFolder: 01 基础度量
 		lineageTag: 7d59639c-4689-553a-9fae-a3aaa1d05fdd
+
+	measure 'Item Rank' = RANKX(ALL(dim_product[item_purchased]), [Order Count], , DESC, Dense)
+		formatString: 0
+		displayFolder: 03 动态 Top N
+		lineageTag: 141c44f6-7762-448c-8d51-286f4e5fc31d
+
+	measure 'TopN Value' = VALUE(SUBSTITUTE(SELECTEDVALUE(TopNSelector[TopNLabel], "Top 10"), "Top ", ""))
+		formatString: 0
+		displayFolder: 03 动态 Top N
+		lineageTag: 64545c25-c4b7-4bd1-a7e9-b9d2fd928350
+
+	measure 'TopN Flag' = IF([Item Rank] <= [TopN Value], 1, 0)
+		formatString: 0
+		displayFolder: 03 动态 Top N
+		lineageTag: e24a56c6-8218-49a3-9611-be116351e374
 
 	column customer_id
 		dataType: int64
@@ -147,7 +169,7 @@ table customer
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:/Users/22369/WorkBuddy/spaces/2026_12_16_15-08-43/customer-behavior-analysis-yxm/data/customer_cleaned.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "/customer_cleaned.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"customer_id", Int64.Type}, {"age", Int64.Type}, {"gender", type text}, {"item_purchased", type text}, {"category", type text}, {"purchase_amount", Int64.Type}, {"location", type text}, {"size", type text}, {"color", type text}, {"season", type text}, {"review_rating", type number}, {"subscription_status", type text}, {"shipping_type", type text}, {"discount_applied", type text}, {"previous_purchases", Int64.Type}, {"payment_method", type text}, {"frequency_of_purchases", type text}, {"age_group", type text}, {"purchase_frequency_days", Int64.Type}}, "en-US")
 				in

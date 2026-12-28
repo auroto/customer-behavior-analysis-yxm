@@ -1,0 +1,48 @@
+table dim_product
+	lineageTag: e82afed1-8fff-405a-9a75-a750cfd38ca7
+	column item_purchased
+		dataType: string
+		isKey
+		lineageTag: 1cc8c17f-8b9f-4b3b-9b87-46af52059696
+		summarizeBy: none
+		sourceColumn: item_purchased
+
+	column category
+		dataType: string
+		lineageTag: c381e532-a50b-42a4-949c-2dfd0119aed4
+		summarizeBy: none
+		sourceColumn: category
+
+	column avg_item_rating
+		dataType: double
+		lineageTag: c6a62f9f-97b2-4c86-bf6a-5af545546ab6
+		summarizeBy: none
+		sourceColumn: avg_item_rating
+
+	column item_discount_rate
+		dataType: double
+		lineageTag: 7a22a74c-7316-4108-b3f7-ef94e3e63e4e
+		summarizeBy: none
+		sourceColumn: item_discount_rate
+
+	column item_orders
+		dataType: int64
+		lineageTag: 5c80c8ef-18dd-4ac2-847c-6a0c5b26fe03
+		summarizeBy: sum
+		sourceColumn: item_orders
+
+	column item_revenue
+		dataType: double
+		lineageTag: 059428e1-f67b-43c8-bc55-8f12bba54342
+		summarizeBy: sum
+		sourceColumn: item_revenue
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"item_purchased", type text}, {"category", type text}, {"avg_item_rating", type number}, {"item_discount_rate", type number}, {"item_orders", Int64.Type}, {"item_revenue", type number}})
+				in
+				    ChangedType

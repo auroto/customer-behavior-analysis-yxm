@@ -1,0 +1,11 @@
+relationship 3d8a8015-53f0-4cc0-ad20-a34194624d43
+	fromColumn: customer.item_purchased
+	toColumn: dim_product.item_purchased
+
+relationship 5862fabe-9acb-4abf-8798-873e3ba374c0
+	fromColumn: customer.category
+	toColumn: dim_category.category
+
+relationship 420ce480-6871-4551-ae77-4120fa916158
+	fromColumn: customer.age_group
+	toColumn: dim_age_group.age_group

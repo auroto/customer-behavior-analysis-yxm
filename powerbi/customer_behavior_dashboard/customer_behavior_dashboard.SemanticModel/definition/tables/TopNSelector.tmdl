@@ -1,0 +1,19 @@
+table TopNSelector
+	lineageTag: efae52f2-ce68-4d1b-9a77-19230e9ee41a
+
+	column TopNLabel
+		dataType: string
+		isKey
+		lineageTag: 6bdb98f2-6fe6-4022-9b9a-572595159889
+		summarizeBy: none
+		sourceColumn: TopNLabel
+
+	partition TopNSelector = m
+		mode: import
+		source =
+				let
+				    Source = {"Top 5", "Top 10", "Top 15", "Top 20", "Top 25"},
+				    ToTable = Table.FromList(Source, Splitter.SplitByNothing(), {"TopNLabel"}, null, ExtraValues.Error),
+				    ChangedType = Table.TransformColumnTypes(ToTable, {{"TopNLabel", type text}})
+				in
+				    ChangedType

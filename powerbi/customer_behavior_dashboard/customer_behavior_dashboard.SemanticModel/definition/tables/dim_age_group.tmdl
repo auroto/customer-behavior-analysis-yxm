@@ -1,0 +1,36 @@
+table dim_age_group
+	lineageTag: c9c903dc-56e3-4e0f-9bf8-eb640972cf08
+	column age_group
+		dataType: string
+		isKey
+		lineageTag: 29ed9a54-dfd9-429e-8cfe-5db90d6bdfd8
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column age_min
+		dataType: int64
+		lineageTag: 4866e5ff-a7de-4326-8653-f3b29d7f9579
+		summarizeBy: none
+		sourceColumn: age_min
+
+	column age_max
+		dataType: int64
+		lineageTag: c4a29da6-ad6f-4dc6-b123-d0da72f0e0ff
+		summarizeBy: none
+		sourceColumn: age_max
+
+	column group_size
+		dataType: int64
+		lineageTag: c4bbf68f-0889-4254-bf02-7cdb5c0238c0
+		summarizeBy: sum
+		sourceColumn: group_size
+
+	partition dim_age_group = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/dim_age_group.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"age_group", type text}, {"age_min", Int64.Type}, {"age_max", Int64.Type}, {"group_size", Int64.Type}})
+				in
+				    ChangedType

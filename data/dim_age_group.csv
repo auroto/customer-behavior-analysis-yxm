@@ -1,0 +1,5 @@
+age_group,age_min,age_max,group_size
+Young Adult,18,31,1028
+Adult,32,44,942
+Middle-aged,45,57,986
+Senior,58,70,944

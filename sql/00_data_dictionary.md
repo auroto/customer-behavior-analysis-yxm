@@ -35,3 +35,13 @@
 3. `previous_purchases` 是历史购买次数，Q7 的 New/Returning/Loyal 分群口径是 `=1` / `2–10` / `>10`（沿用原项目定义），Segment 人数分别为 **83 / 701 / 3116**。
 4. 缺失值用"同品类中位数"而不是全局中位数：不同品类评分基准不同，按品类填充更少扭曲分布。
 5. 无渠道/成本/毛利字段 → 折扣分析只能看"客单价与评分"，**不能下结论说折扣提升利润**。
+
+## 星型维度表（由 `src/clean.py::build_dimensions` 从清洗表派生，随 `python -m src.run` 输出）
+
+| 表 | 主键 | 字段 | 粒度 |
+|---|---|---|---|
+| `dim_product.csv` | `item_purchased` | `category`, `avg_item_rating`, `item_discount_rate`, `item_orders`, `item_revenue` | 一行 = 一个商品（25 行） |
+| `dim_category.csv` | `category` | `category_revenue`, `category_orders`, `category_avg_rating`, `category_revenue_share` | 一行 = 一个品类（4 行） |
+| `dim_age_group.csv` | `age_group` | `age_min`, `age_max`, `group_size` | 一行 = 一个年龄段（4 行） |
+
+关系（Power BI 与 SQL JOIN 共用同一口径）：`customer.item_purchased → dim_product.item_purchased`、`customer.category → dim_category.category`、`customer.age_group → dim_age_group.age_group`，均为多对一、单向；维度主键唯一，不会产生扇形扩展导致收入重复计算。

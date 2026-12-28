@@ -6,11 +6,15 @@ model CustomerBehavior
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["customer"]
+annotation PBI_QueryOrder = ["DataFolder", "customer", "dim_product", "dim_category", "dim_age_group", "TopNSelector"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table customer
+ref table dim_product
+ref table dim_category
+ref table dim_age_group
+ref table TopNSelector
 
 ref cultureInfo en-US
 

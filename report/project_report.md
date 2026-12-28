@@ -6,8 +6,8 @@
 ## 2. 数据与方法
 - 数据：3,900 笔购买记录、18 个原始字段；总营收 **$233,081**，平均客单价 **$59.76**，平均评分 **3.75**。
 - Python（pandas）：`review_rating` 有 37 个缺失 → 按**同品类中位数**填充；列名统一 snake_case；构造 `age_group`（年龄四分位）与 `purchase_frequency_days`（频率映射天数）；发现 `promo_code_used` 与 `discount_applied` 逐行完全一致 → 删除冗余列，最终 **3900 × 19**。
-- PostgreSQL：建库 `customer_behavior`、表 `customer`，通过 SQLAlchemy 入库，完成 **12 道查询**（原 10 题 + 2 道自编题）。
-- Power BI：单表事实模型 + 5 个 DAX 度量值 + 一页交互看板（见 `powerbi/DAX_measures.md`）。
+- PostgreSQL：建库 `customer_behavior`，通过 SQLAlchemy 入库（显式字段类型、单事务、主键与索引），完成 **12 道基础查询 + 6 道进阶查询**（维表 JOIN、窗口函数族、累计占比、视图）。
+- Power BI：事实表 + 3 张维度表的星型模型，10 条 DAX 度量值（分 3 个显示文件夹），两页交互看板（总览页 + 动态 Top N 商品明细页，见 `powerbi/DAX_measures.md`）。
 
 ## 3. 关键发现（数字均可对应 `sql/01_business_questions.sql` 的输出）
 
